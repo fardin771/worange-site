@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Worange - Reimagine your beverage</title>
+    <!-- প্রিমিয়াম ফন্টসমূহ -->
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root { --primary: #f37021; --secondary: #25D366; --dark: #333; }
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            margin: 0; 
+            background: linear-gradient(180deg, #fff5ed 0%, #ffffff 100%); 
+            color: var(--dark); 
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Sticky Header Logic */
+        header {
+            position: sticky; top: 0; z-index: 1000;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 20px; text-align: center;
+            transition: 0.4s ease-in-out;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+        
+        #logo { width: 150px; transition: 0.4s; }
+        .brand-name { font-family: 'Montserrat', sans-serif; font-size: 28px; color: var(--primary); margin: 5px 0 0; letter-spacing: 2px; }
+        .tagline { font-family: 'Playfair Display', serif; font-size: 14px; font-style: italic; color: #666; margin: 0; }
+
+        /* Scrolled State for Header */
+        header.scrolled { padding: 10px; }
+        header.scrolled #logo { width: 60px; }
+        header.scrolled .brand-name { font-size: 18px; }
+        header.scrolled .tagline { display: none; }
+
+        /* Interactive Gallery Layout */
+        .gallery {
+            display: flex; justify-content: center; align-items: center; 
+            gap: 15px; padding: 40px 10px; overflow-x: auto;
+        }
+        .card {
+            width: 140px; height: 220px; border-radius: 15px; overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1); flex-shrink: 0;
+            transition: 0.4s; cursor: pointer; filter: brightness(0.9);
+        }
+        .card.hero { width: 220px; height: 320px; filter: brightness(1); transform: scale(1.1); border: 3px solid var(--primary); z-index: 2; }
+        .card img { width: 100%; height: 100%; object-fit: cover; }
+        .card:hover { transform: scale(1.15); filter: brightness(1); z-index: 3; }
+
+        /* Glassmorphism Section */
+        .glass-box {
+            max-width: 850px; margin: 30px auto; padding: 25px;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(15px);
+            border-radius: 20px; border: 1px solid rgba(255,255,255,0.3);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05); text-align: left;
+        }
+
+        /* Order Form */
+        .order-container { max-width: 500px; margin: 40px auto; padding: 30px; background: white; border-radius: 25px; box-shadow: 0 20px 50px rgba(0,0,0,0.1); }
+        .price-display { background: #fef2e8; padding: 15px; border-radius: 12px; margin: 15px 0; border: 1px solid #f3702133; }
+        .price-line { display: flex; justify-content: space-between; font-weight: bold; margin: 5px 0; font-family: 'Montserrat', sans-serif; }
+        
+        /* Quantity Buttons */
+        .qty-btn { background: var(--primary); color: white; border: none; width: 35px; height: 35px; border-radius: 50%; font-size: 20px; cursor: pointer; }
+        
+        /* Pulse Animation for WhatsApp */
+        .btn-whatsapp {
+            width: 100%; background: var(--secondary); color: white; padding: 16px; border: none; 
+            border-radius: 50px; font-size: 18px; font-weight: bold; cursor: pointer;
+            animation: pulse 2s infinite; transition: 0.3s;
+        }
+
+        @keyframes pulse { 
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        /* Map Image */
+        .map-img { width: 100%; border-radius: 20px; margin: 30px 0; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+
+        select, input, textarea { width: 100%; padding: 14px; margin: 10px 0; border: 1px solid #eee; border-radius: 10px; background: #fafafa; }
+    </style>
+</head>
+<body>
+
+<header id="header">
+    <img src="logo.png" id="logo" alt="Worange Logo">
+    <h1 class="brand-name">WORANGE</h1>
+    <p class="tagline">Reimagine your beverage</p>
+</header>
+
+<div class="gallery">
+    <div class="card"><img src="fruit.jpg"></div>
+    <div class="card"><img src="quality.jpg"></div>
+    <div class="card hero"><img src="hero.jpg"></div>
+    <div class="card"><img src="glass.jpg"></div>
+    <div class="card"><img src="cold.jpg"></div>
+    <div class="card"><img src="pour.png"></div>
+</div>
+
+<div class="glass-box">
+    <p style="font-style: italic; color: #555;">"Worange কোয়ালিটি তে বিশ্বাস রাখে কোয়ান্টিটিতে নয়, এখানে কঠোর ভাবে মান নিয়ন্ত্রণ করে উৎপাদিত পণ্য পৌঁছে যায় আপনার ও আপনার পরিবারের সু-স্বাস্থ্য রক্ষায়। তাই Worange এর স্টক সীমিত। ধন্যবাদ।"</p>
+</div>
+
+<div class="glass-box" style="text-align: center;">
+    <h3 style="color: var(--primary);">আমাদের কভারেজ এরিয়া</h3>
+    <img src="map.jpg" class="map-img">
+</div>
+
+<div class="order-container">
+    <h2 style="text-align:center; color: var(--primary);">অর্ডার করুন</h2>
+    
+    <div style="text-align:center; margin-bottom: 20px;">
+        <span>পরিমাণ: </span>
+        <button class="qty-btn" onclick="updateQty(-1)">-</button>
+        <b id="qtyLabel" style="font-size: 22px; margin: 0 15px;">1</b>
+        <button class="qty-btn" onclick="updateQty(1)">+</button>
+    </div>
+
+    <div class="price-display">
+        <div class="price-line"><span>পণ্যের দাম:</span> <span id="itemTotal">160</span> ৳</div>
+        <div class="price-line"><span>ডেলিভারি চার্জ:</span> <span id="deliveryCharge">100</span> ৳</div>
+        <hr style="border: 0.5px solid #f3702133;">
+        <div class="price-line" style="color: var(--primary); font-size: 20px;"><span>সর্বমোট:</span> <span id="grandTotal">260</span> ৳</div>
+    </div>
+
+    <form id="worangeForm">
+        <input type="text" id="custName" placeholder="আপনার নাম" required>
+        <select id="custArea" required>
+            <option value="">এলাকা নির্বাচন করুন</option>
+            <option value="Dhaka City">ঢাকা সিটি</option>
+            <option value="Gazipur">গাজীপুর</option>
+            <option value="Savar">সাভার</option>
+            <option value="Keraniganj">কেরানীগঞ্জ</option>
+            <option value="Narayanganj">নারায়ণগঞ্জ</option>
+        </select>
+        <textarea id="custAddr" placeholder="বিস্তারিত ঠিকানা" required></textarea>
+
+        <select id="payMode" onchange="togglePayBox()" required>
+            <option value="">পেমেন্ট অপশন</option>
+            <option value="Full Payment">Full Payment</option>
+            <option value="Delivery Charge Only">Delivery Charge Only (100৳)</option>
+            <option value="Want To be listed?">লিস্টেড হতে চান?</option>
+        </select>
+
+        <div id="payBox" style="display:none; padding:15px; border: 1px dashed var(--primary); border-radius:10px; margin-top:10px; background: #fffaf5;">
+            <p>বিকাশ/নগদ/রকেট (Personal): <b>01995593338</b></p>
+            <input type="text" id="trxId" placeholder="Transaction ID লিখুন">
+        </div>
+
+        <button type="button" class="btn-whatsapp" onclick="placeOrder()">WhatsApp-এ কনফার্ম করুন</button>
+    </form>
+</div>
+
+<script>
+    let qty = 1;
+    const basePrice = 160;
+
+    function updateQty(val) {
+        qty = Math.min(30, Math.max(1, qty + val));
+        document.getElementById('qtyLabel').innerText = qty;
+        calculateTotal();
+    }
+
+    function calculateTotal() {
+        let itemSum = qty * basePrice;
+        let delivery = 100;
+
+        if (qty === 2) { itemSum = 320; delivery = 80; } 
+        else if (qty === 4) { itemSum = 640; delivery = 130; } // Total 770 logic
+        else if (qty >= 5 && qty <= 10) delivery = 80;
+        else if (qty >= 11 && qty <= 20) delivery = 70;
+        else if (qty >= 21 && qty <= 30) delivery = 100;
+
+        let total = (qty === 4) ? 770 : (itemSum + delivery);
+        if (qty === 2) total = 400;
+
+        document.getElementById('itemTotal').innerText = itemSum;
+        document.getElementById('deliveryCharge').innerText = (qty === 4) ? 130 : ((qty === 2) ? 80 : delivery);
+        document.getElementById('grandTotal').innerText = total;
+    }
+
+    function togglePayBox() {
+        let mode = document.getElementById('payMode').value;
+        document.getElementById('payBox').style.display = (mode.includes('Payment') || mode.includes('Charge')) ? 'block' : 'none';
+    }
+
+    function placeOrder() {
+        let name = document.getElementById('custName').value;
+        let area = document.getElementById('custArea').value;
+        let addr = document.getElementById('custAddr').value;
+        let mode = document.getElementById('payMode').value;
+        let trx = document.getElementById('trxId').value || "N/A";
+        let total = document.getElementById('grandTotal').innerText;
+
+        if(!name || !area || !addr || !mode) { alert("সব তথ্য দিন"); return; }
+
+        let msg = `নতুন অর্ডার - Worange\n\nনাম: ${name}\nপরিমাণ: ${qty} বোতল\nএলাকা: ${area}\nঠিকানা: ${addr}\nপেমেন্ট: ${mode}\nTrxID: ${trx}\nমোট দেয়: ${total} ৳`;
+        window.open(`https://wa.me{encodeURIComponent(msg)}`, '_blank');
+    }
+
+    window.onscroll = function() {
+        if (document.body.scrollTop > 50 || document.documentElement.scrollTop > 50) {
+            document.getElementById("header").classList.add("scrolled");
+        } else {
+            document.getElementById("header").classList.remove("scrolled");
+        }
+    };
+</script>
+
+</body>
+</html>
